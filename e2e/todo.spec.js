@@ -39,3 +39,26 @@ test('tải lại trang vẫn giữ nguyên danh sách công việc', async ({ p
   await expect(page.getByText('Kiểm tra localStorage')).toBeVisible()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 })
+
+test('xóa công việc khỏi danh sách', async ({ page }) => {
+  await page.goto('/')
+
+  await page.getByLabel('Tên công việc').fill('Việc cần xóa')
+  await page.getByRole('button', { name: 'Thêm' }).click()
+  await expect(page.getByText('Việc cần xóa')).toBeVisible()
+  await expect(page.getByText('Còn 1 việc')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click()
+  await expect(page.getByText('Việc cần xóa')).toBeHidden()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})
+
+test('nhập tên rỗng sẽ hiện thông báo lỗi và không thêm việc', async ({ page }) => {
+  await page.goto('/')
+
+  await page.getByLabel('Tên công việc').fill('   ')
+  await page.getByRole('button', { name: 'Thêm' }).click()
+
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})
