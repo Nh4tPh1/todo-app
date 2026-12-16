@@ -6,6 +6,7 @@ import {
   loadTasks,
   removeTask,
   toggleTask,
+  clearCompletedTasks,
 } from './todo'
 
 describe('todo logic', () => {
@@ -82,3 +83,14 @@ describe('todo logic', () => {
     expect(loadTasks()).toEqual(saved)
   })
 })
+
+  it('xóa toàn bộ các công việc đã hoàn thành', () => {
+    const tasks = [
+      { id: '1', title: 'Việc 1', done: false },
+      { id: '2', title: 'Việc 2', done: true },
+      { id: '3', title: 'Việc 3', done: true },
+    ]
+    expect(clearCompletedTasks(tasks)).toEqual([
+      { id: '1', title: 'Việc 1', done: false },
+    ])
+  })
