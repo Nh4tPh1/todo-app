@@ -66,4 +66,21 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Tất cả' }))
     expect(screen.getByText('Chạy test')).toBeInTheDocument()
   })
+  
+  it('báo lỗi khi tên vượt quá 100 ký tự và xóa lỗi khi người dùng gõ lại', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const input = screen.getByLabelText('Tên công việc')
+    await user.type(input, 'a'.repeat(101))
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Tên công việc không được vượt quá 100 ký tự',
+    )
+    expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+
+    await user.type(input, 'b')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
 })
