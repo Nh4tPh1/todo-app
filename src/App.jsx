@@ -56,7 +56,7 @@ function App() {
   return (
     <main className="todo-app">
       <header className="todo-header">
-        <h1>Quản lý công việc</h1>
+        <h1>Quản lý công việc cá nhân</h1>
         <p className="todo-subtitle">Ứng dụng Todo thực hành CI/CD</p>
       </header>
 
