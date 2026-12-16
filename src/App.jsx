@@ -6,6 +6,7 @@ import {
   loadTasks,
   removeTask,
   toggleTask,
+  clearCompletedTasks,
 } from './lib/todo'
 import './App.css'
 
@@ -45,8 +46,12 @@ function App() {
     setTasks((prev) => removeTask(prev, id))
   }
 
+  function handleClearCompleted() {
+    setTasks((prev) => clearCompletedTasks(prev))
+  }
   const visibleTasks = filterTasks(tasks, filter)
   const remaining = countRemaining(tasks)
+  const hasCompleted = tasks.some((task) => task.done)
 
   return (
     <main className="todo-app">
@@ -95,7 +100,18 @@ function App() {
             </button>
           ))}
         </div>
-        <p className="remaining-count">Còn {remaining} việc</p>
+        <div className="todo-summary">
+          <p className="remaining-count">Còn {remaining} việc</p>
+          {hasCompleted && (
+            <button
+              type="button"
+              className="btn-clear-done"
+              onClick={handleClearCompleted}
+            >
+              Dọn mục hoàn thành
+            </button>
+          )}
+        </div>
       </section>
 
       <ul className="todo-list">
@@ -135,3 +151,4 @@ function App() {
 }
 
 export default App
+

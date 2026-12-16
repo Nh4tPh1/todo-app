@@ -83,4 +83,30 @@ describe('App', () => {
     await user.type(input, 'b')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
+
+  it('hiển thị nút dọn mục hoàn thành khi có việc hoàn thành và xóa đúng các việc đó', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(
+      screen.queryByRole('button', { name: 'Dọn mục hoàn thành' }),
+    ).not.toBeInTheDocument()
+
+    const input = screen.getByLabelText('Tên công việc')
+    await user.type(input, 'Việc giữ lại')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+    await user.type(input, 'Việc đã làm')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+    await user.click(screen.getByRole('checkbox', { name: 'Việc đã làm' }))
+
+    const clearButton = screen.getByRole('button', { name: 'Dọn mục hoàn thành' })
+    await user.click(clearButton)
+
+    expect(screen.queryByText('Việc đã làm')).not.toBeInTheDocument()
+    expect(screen.getByText('Việc giữ lại')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Dọn mục hoàn thành' }),
+    ).not.toBeInTheDocument()
+  })
 })
